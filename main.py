@@ -60,8 +60,13 @@ def solve(in_path, out_path):
 
 
 def main():
-    in_dir = os.environ.get("MST_INPUT_DIR", "/input")
-    out_dir = os.environ.get("MST_OUTPUT_DIR", "/output")
+    # The grader mounts the case input at /input and the output at
+    # /output, and passes those paths in MAKEFUN_INPUT_DIR /
+    # MAKEFUN_OUTPUT_DIR (on a containerized driver they are the
+    # literal /input and /output; on the process driver they are the
+    # host directories).  Default to the container paths.
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     names = sorted(name for name in os.listdir(in_dir) if name.endswith(".in"))
     in_name = names[0]
     stem = in_name[:-3]
